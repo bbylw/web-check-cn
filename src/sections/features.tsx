@@ -17,16 +17,16 @@ const icons = {
 
 /**
  * 非对称 bento：七个分类按 6 列网格铺排，
- * 首尾两行各 3+3，中间一行 2+2+2，避免留白格。
+ * 前两行各 3+3 承载条目较多的分类，末行 2+2+2 收束条目较少的分类。
  */
 const cells = [
   { span: 'lg:col-span-3', list: 'sm:grid-cols-2', tone: 'bg-card', detail: '' },
   { span: 'lg:col-span-3', list: 'sm:grid-cols-2', tone: 'bg-accent/35', detail: '' },
-  { span: 'lg:col-span-2', list: '', tone: 'bg-card', detail: 'hatch' },
-  { span: 'lg:col-span-2', list: '', tone: 'bg-primary/[0.07]', detail: '' },
-  { span: 'lg:col-span-2', list: '', tone: 'bg-card', detail: '' },
-  { span: 'lg:col-span-3', list: 'sm:grid-cols-2', tone: 'bg-accent/35', detail: '' },
   { span: 'lg:col-span-3', list: 'sm:grid-cols-2', tone: 'bg-card', detail: 'hatch' },
+  { span: 'lg:col-span-3', list: 'sm:grid-cols-2', tone: 'bg-primary/[0.07]', detail: '' },
+  { span: 'lg:col-span-2', list: '', tone: 'bg-card', detail: '' },
+  { span: 'lg:col-span-2', list: '', tone: 'bg-accent/35', detail: '' },
+  { span: 'lg:col-span-2', list: '', tone: 'bg-card', detail: 'hatch' },
 ] as const
 
 export function Features() {
