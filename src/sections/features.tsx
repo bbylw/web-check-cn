@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Layers, Server, ShieldCheck, TrendingUp } from 'lucide-react'
+import { Check, EyeOff, Gauge, Globe, Layers, Mail, Search, Server, ShieldCheck } from 'lucide-react'
 import { RemoteImage } from '@/components/remote-image'
 import { Reveal } from '@/components/reveal'
 import { Section, SectionHeading } from '@/components/section'
@@ -6,47 +6,28 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { featureGroups, screenshots, site, totalChecks } from '@/lib/site-data'
 
 const icons = {
-  server: Server,
   shield: ShieldCheck,
-  layers: Layers,
-  'trending-up': TrendingUp,
+  search: Search,
+  server: Server,
+  globe: Globe,
+  mail: Mail,
+  gauge: Gauge,
+  'eye-off': EyeOff,
 } as const
 
-type GroupIndex = 0 | 1 | 2 | 3
-
 /**
- * 非对称 bento：4 个分类恰好 4 格，跨度 5/7/7/5 交替，
- * 内部列表列数随宽度变化，并有两格带品牌色块与纹理差异。
+ * 非对称 bento：七个分类按 6 列网格铺排，
+ * 首尾两行各 3+3，中间一行 2+2+2，避免留白格。
  */
-const cells: Record<
-  GroupIndex,
-  { span: string; list: string; tone: string; detail: string }
-> = {
-  0: {
-    span: 'lg:col-span-5',
-    list: 'sm:grid-cols-2',
-    tone: 'bg-card',
-    detail: '',
-  },
-  1: {
-    span: 'lg:col-span-7',
-    list: 'sm:grid-cols-2 lg:grid-cols-3',
-    tone: 'bg-accent/35',
-    detail: '',
-  },
-  2: {
-    span: 'lg:col-span-7',
-    list: 'sm:grid-cols-2 lg:grid-cols-3',
-    tone: 'bg-card',
-    detail: 'hatch',
-  },
-  3: {
-    span: 'lg:col-span-5',
-    list: 'sm:grid-cols-2',
-    tone: 'bg-primary/[0.07]',
-    detail: '',
-  },
-}
+const cells = [
+  { span: 'lg:col-span-3', list: 'sm:grid-cols-2', tone: 'bg-card', detail: '' },
+  { span: 'lg:col-span-3', list: 'sm:grid-cols-2', tone: 'bg-accent/35', detail: '' },
+  { span: 'lg:col-span-2', list: '', tone: 'bg-card', detail: 'hatch' },
+  { span: 'lg:col-span-2', list: '', tone: 'bg-primary/[0.07]', detail: '' },
+  { span: 'lg:col-span-2', list: '', tone: 'bg-card', detail: '' },
+  { span: 'lg:col-span-3', list: 'sm:grid-cols-2', tone: 'bg-accent/35', detail: '' },
+  { span: 'lg:col-span-3', list: 'sm:grid-cols-2', tone: 'bg-card', detail: 'hatch' },
+] as const
 
 export function Features() {
   const [primaryShot, secondaryShot] = screenshots
@@ -65,11 +46,10 @@ export function Features() {
         </TabsList>
 
         <TabsContent value="groups" className="mt-10">
-          <div className="grid items-start gap-4 lg:grid-cols-12">
+          <div className="grid items-start gap-4 lg:grid-cols-6">
             {featureGroups.map((group, i) => {
-              const index = i as GroupIndex
               const Icon = icons[group.icon as keyof typeof icons] ?? Layers
-              const cell = cells[index]
+              const cell = cells[i] ?? cells[0]
               return (
                 <Reveal key={group.category} className={`${cell.span} h-full`} delay={i * 70}>
                   <article
@@ -107,14 +87,13 @@ export function Features() {
               href={site.aboutPage}
               target="_blank"
               rel="noreferrer noopener"
-              className="group bg-primary text-primary-foreground hover:bg-primary/90 flex flex-col justify-between gap-6 rounded-xl p-6 transition-colors sm:p-7 lg:col-span-12 lg:flex-row lg:items-center"
+              className="group bg-primary text-primary-foreground hover:bg-primary/90 flex flex-col justify-between gap-6 rounded-xl p-6 transition-colors sm:p-7 lg:col-span-6 lg:flex-row lg:items-center"
             >
               <span className="font-heading text-xl font-medium tracking-tight sm:text-2xl">
                 {totalChecks} 项检查的完整说明与输出格式
               </span>
               <span className="inline-flex items-center gap-2 text-sm font-medium">
                 查看完整清单
-                <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </a>
           </div>

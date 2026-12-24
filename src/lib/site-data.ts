@@ -1,5 +1,6 @@
 export const site = {
   name: 'Web-Check',
+  version: '2.4.10',
   tagline: '对任意网站进行全面、按需的开源情报（OSINT）收集',
   url: 'https://web-check.xyz/',
   repo: 'https://github.com/Lissy93/web-check',
@@ -83,55 +84,82 @@ export type FeatureGroup = {
 
 export const featureGroups: FeatureGroup[] = [
   {
-    category: '服务器与基础设施',
-    icon: 'server',
-    items: [
-      '域名与 IP 归属地解析',
-      'DNS 记录（记录类型、TTL、权威 NS）',
-      '开放端口扫描（FTP、SSH、RDP、数据库等）',
-      '防火墙检测与 WAF 识别',
-      '反向代理与 CDN 溯源',
-      '网站托管位置与供应商信息',
-      '已知漏洞检索（Shodan / Censys）',
-    ],
-  },
-  {
-    category: '传输与安全配置',
+    category: '安全',
     icon: 'shield',
     items: [
-      'SSL / TLS 证书链与有效期',
-      'HTTP 响应头安全基线（HSTS、CSP 等）',
-      '混合内容与不安全资源检测',
-      'CORS 策略与跨域暴露',
+      'SSL 证书链与有效期',
+      'HTTP 响应头安全基线',
+      'HSTS 强制传输安全',
       'Cookie 属性（Secure / HttpOnly / SameSite）',
-      'Cloudmersive 网站威胁扫描',
+      'HTTP 安全策略与混合内容（SRI）',
+      'TLS 连接参数与协议版本',
+      'TLS 安全审计',
+      'TLS 客户端兼容性',
+      '开放端口扫描',
+      '防火墙与 WAF 识别',
+      'security.txt 漏洞披露信息',
+      '已知漏洞检索（Shodan / Censys）',
+      '恶意软件与钓鱼检测',
+      '数据泄露记录检索',
+      '信息窃取木马感染记录（Hudson Rock）',
     ],
   },
   {
-    category: '内容与技术栈识别',
-    icon: 'layers',
+    category: '搜索与索引',
+    icon: 'search',
     items: [
-      '前端框架、构建工具与 CMS 指纹',
-      '服务端语言、数据库与运行时',
-      '第三方脚本、字体与 CDN 清单',
-      '分析、埋点与广告脚本梳理',
-      '页面截图与 SEO 元数据',
-      '站点地图、robots.txt 与爬虫策略',
+      'robots.txt 爬虫规则',
+      '站点地图（sitemap）',
+      '重定向链路',
+      '站内链接与外链清单',
+      '社交分享标签（Open Graph）',
+      '网页归档历史',
+      '全球榜单排名（Tranco）',
+      '页面截图',
     ],
   },
   {
-    category: '流量、排名与影响力',
-    icon: 'trending-up',
+    category: '服务器与网络',
+    icon: 'server',
     items: [
-      'Tranco 榜单排名查询',
-      '流量与访问量估算',
-      '社交媒体账号存在性检查',
-      'GitHub 仓库与贡献度检索',
+      'IP 与归属地解析',
+      '服务器地理位置',
+      '关联主机与共享基础设施',
+      '服务状态与响应码',
+      '开放端口与服务指纹',
+      '路由追踪（traceroute）',
+      '服务器软件与版本',
+      '技术栈指纹',
+    ],
+  },
+  {
+    category: '域名与 DNS',
+    icon: 'globe',
+    items: [
+      'DNS 记录（A / AAAA / MX / NS）',
+      'TXT 记录与域名验证',
+      'WHOIS 注册信息',
+      '域名与注册商信息',
+      'DNSSEC 签名配置',
+      'CAA 证书授权记录',
+      '权威 DNS 服务器',
       '子域名发现（证书透明日志）',
-      '短链接与追踪参数展开',
-      '页面加载性能（PageSpeed Insights）',
-      'Google Safe Browsing 风险提示',
     ],
+  },
+  {
+    category: '邮件',
+    icon: 'mail',
+    items: ['邮件服务器配置（SPF / DMARC / DKIM）', '黑名单与发信信誉检测'],
+  },
+  {
+    category: '性能',
+    icon: 'gauge',
+    items: ['页面质量与性能指标（PageSpeed Insights）', '网站碳足迹'],
+  },
+  {
+    category: '隐私',
+    icon: 'eye-off',
+    items: ['社交媒体账号存在性', '追踪器与第三方脚本'],
   },
 ]
 
@@ -229,7 +257,7 @@ export const deployOptions: DeployOption[] = [
     action: '查看完整开发步骤',
     href: '#developing',
     command: 'git clone https://github.com/Lissy93/web-check.git',
-    note: '构建并启动：yarn build → yarn start（同时启动 API 与 GUI）。',
+    note: '构建并启动：yarn build 与 yarn start（同时启动 API 与 GUI）。',
   },
 ]
 
@@ -300,7 +328,7 @@ export const sourceSteps = [
 ]
 
 export const prerequisites = [
-  { name: 'Node.js', version: 'v22.22 或更高版本', href: 'https://nodejs.org/en' },
+  { name: 'Node.js', version: 'v22.23.4+、v24.16+ 或 v26.3+', href: 'https://nodejs.org/en' },
   { name: 'yarn', version: '包管理器', href: 'https://yarnpkg.com/getting-started/install' },
   { name: 'git', version: '版本控制', href: 'https://git-scm.com/' },
 ]

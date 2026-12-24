@@ -72,7 +72,7 @@ export function SiteFooter() {
             >
               {site.author}
             </a>{' '}
-            2023 - 2026 · 基于 MIT 许可证发布
+            2023 - 2026 · <span className="font-mono">v{site.version}</span> · 基于 MIT 许可证发布
           </p>
         </div>
       </div>

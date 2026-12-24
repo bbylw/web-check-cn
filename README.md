@@ -209,7 +209,7 @@ yarn start                                          # 启动应用（API 与 GUI
 3. 安装依赖：`yarn`
 4. 启动开发服务器：`yarn dev`
 
-你需要安装 [Node.js](https://nodejs.org/en)（v22.22 或更高版本）、[yarn](https://yarnpkg.com/getting-started/install) 以及 [git](https://git-scm.com/)。
+你需要安装 [Node.js](https://nodejs.org/en)（v22.23.4+ 或 v24.16+，也支持 v26.3+）、[yarn](https://yarnpkg.com/getting-started/install) 以及 [git](https://git-scm.com/)。
 部分检查还需要环境中安装 `chromium`、`traceroute` 和 `dns`。如果缺少这些包，对应任务会被自动跳过。
 
 ---
